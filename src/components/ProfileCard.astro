@@ -133,7 +133,7 @@ const { profile } = Astro.props;
 		});
 	}
 
-	// 2. Avatar click random micro-bubble easter egg
+	// 2. Avatar click random micro-bubble easter egg + subtle one-time intro hint
 	const avatarBtn = document.querySelector<HTMLButtonElement>('[data-avatar-trigger]');
 	const avatarBubble = document.querySelector<HTMLElement>('[data-avatar-bubble]');
 	if (avatarBtn && avatarBubble && phrases.length > 0) {
@@ -141,28 +141,40 @@ const { profile } = Astro.props;
 		let hideTimer: number | undefined;
 		let leaveTimer: number | undefined;
 
-		avatarBtn.addEventListener('click', () => {
+		function pickRandomPhrase(): string {
 			let nextIndex = Math.floor(Math.random() * phrases.length);
 			if (phrases.length > 1 && nextIndex === lastIndex) {
 				nextIndex = (nextIndex + 1) % phrases.length;
 			}
 			lastIndex = nextIndex;
+			return phrases[nextIndex];
+		}
 
+		function showBubble(text: string, durationMs: number): void {
 			window.clearTimeout(hideTimer);
 			window.clearTimeout(leaveTimer);
 
-			avatarBubble.textContent = phrases[nextIndex];
-			avatarBubble.classList.remove('is-visible', 'is-leaving');
-			void avatarBubble.offsetWidth;
-			avatarBubble.classList.add('is-visible');
+			avatarBubble!.textContent = text;
+			avatarBubble!.classList.remove('is-visible', 'is-leaving');
+			void avatarBubble!.offsetWidth;
+			avatarBubble!.classList.add('is-visible');
 
 			hideTimer = window.setTimeout(() => {
-				avatarBubble.classList.remove('is-visible');
-				avatarBubble.classList.add('is-leaving');
+				avatarBubble!.classList.remove('is-visible');
+				avatarBubble!.classList.add('is-leaving');
 				leaveTimer = window.setTimeout(() => {
-					avatarBubble.classList.remove('is-leaving');
+					avatarBubble!.classList.remove('is-leaving');
 				}, 420);
-			}, 3200);
+			}, durationMs);
+		}
+
+		const introTimer = window.setTimeout(() => {
+			showBubble(pickRandomPhrase(), 2600);
+		}, 1200);
+
+		avatarBtn.addEventListener('click', () => {
+			window.clearTimeout(introTimer);
+			showBubble(pickRandomPhrase(), 3200);
 		});
 	}
 </script>
