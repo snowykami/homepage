@@ -484,6 +484,17 @@ const { profile } = Astro.props;
 		color: #ff4d6a;
 	}
 
+	.social-btn[data-brand='box']:hover {
+		color: #0284c7;
+		background: rgba(14, 165, 233, 0.14);
+		border-color: rgba(14, 165, 233, 0.3);
+		box-shadow: 0 6px 14px -4px rgba(14, 165, 233, 0.28);
+	}
+
+	:global(html.dark) .social-btn[data-brand='box']:hover {
+		color: #38bdf8;
+	}
+
 	:global(.social-icon) {
 		width: 1.3rem;
 		height: 1.3rem;

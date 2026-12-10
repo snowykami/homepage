@@ -204,10 +204,21 @@ async function loadNeoBlogProfile(): Promise<ResolvedProfile> {
 
 	const optimized = await optimizeLocalImages(remoteBanner, remoteAvatar);
 	const resolvedFromApi = rawLinks ? resolveSocialLinks(rawLinks, siteConfig.siteUrl) : [];
-	const socialLinks =
+	const baseSocialLinks =
 		resolvedFromApi.length > 0
 			? resolvedFromApi
 			: resolveSocialLinks(siteConfig.socialLinks, siteConfig.siteUrl);
+
+	const appendResolved = resolveSocialLinks(siteConfig.appendSocialLinks, siteConfig.siteUrl);
+	const seenHrefs = new Set(baseSocialLinks.map((item) => item.href.replace(/\/+$/, '').toLowerCase()));
+	const socialLinks = [...baseSocialLinks];
+	for (const item of appendResolved) {
+		const normalized = item.href.replace(/\/+$/, '').toLowerCase();
+		if (!seenHrefs.has(normalized)) {
+			seenHrefs.add(normalized);
+			socialLinks.push(item);
+		}
+	}
 
 	const ctaLinks: CtaLink[] = [
 		{

@@ -20,6 +20,7 @@ export interface SiteConfig {
 	neoBlogApiUrl: string;
 	ctaLinks: CtaLink[];
 	socialLinks: FallbackSocialLink[];
+	appendSocialLinks: FallbackSocialLink[];
 }
 
 export const siteConfig: SiteConfig = {
@@ -50,5 +51,9 @@ export const siteConfig: SiteConfig = {
 		{ icon: 'brand:misskey', url: 'https://lab.liteyuki.org/@snowykami' },
 		{ icon: 'brand:github', url: 'https://github.com/snowykami' },
 		{ icon: 'brand:neteasemusic', url: 'https://music.163.com/#/user/home?id=1491388449' },
+	],
+	// Appended to build-time links fetched from neo-blog (deduplicated by URL)
+	appendSocialLinks: [
+		{ name: 'OC模型', icon: 'box', url: 'https://oc.sfkm.me/' },
 	],
 };
